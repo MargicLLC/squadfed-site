@@ -82,6 +82,11 @@ section{padding:64px 0}
 .card .n{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:56px;line-height:1;color:var(--marker-text)}
 .card h3{margin:0;font-size:18px}
 .card p{margin:0;font-size:16px}
+.roster{background:#fff;padding:26px 28px 18px;border:2px solid var(--ink);transform:rotate(-.4deg)}
+.roster .label{font-size:13px;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.roster ul{list-style:none;margin:0;padding:0;columns:2;column-gap:44px}
+.roster li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;break-inside:avoid;border-bottom:1px solid #B9C3D3;padding:6px 0;font-family:Caveat,cursive;font-size:27px;line-height:1.2;color:var(--pen)}
+.roster .ct{color:var(--marker-text);font-size:24px;white-space:nowrap}
 .fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:2px solid var(--ink);background:#F7F3EA}
 .fine div{padding:22px 24px;border-right:2px dashed var(--ink)}
 .fine div:last-child{border-right:0}
@@ -112,7 +117,7 @@ details p{margin:10px 0 0}
 .end .small{margin-top:18px;font-size:14px}
 footer{border-top:2px dashed var(--ink);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;padding-bottom:26px}
-@media (max-width:700px){.bar .mid{display:none}.bar nav a:not(.go){display:none}.hero{padding-top:24px;gap:40px}.note{font-size:27px}.btn{font-size:15px;padding:14px 16px}.board{transform:rotate(1deg)}.stamp{width:120px;height:120px;right:0;bottom:-60px}.stamp b{font-size:34px}section{padding:48px 0}.fine div{border-right:0;border-bottom:2px dashed var(--ink)}.fine div:last-child{border-bottom:0}}
+@media (max-width:700px){.bar .mid{display:none}.bar nav a:not(.go){display:none}.hero{padding-top:24px;gap:40px}.note{font-size:27px}.btn{font-size:15px;padding:14px 16px}.board{transform:rotate(1deg)}.stamp{width:120px;height:120px;right:0;bottom:-60px}.stamp b{font-size:34px}section{padding:48px 0}.fine div{border-right:0;border-bottom:2px dashed var(--ink)}.fine div:last-child{border-bottom:0}.roster{padding:20px 18px 12px}.roster ul{columns:1}.roster li{font-size:25px}}
 </style>
 </head>
 <body>
@@ -190,6 +195,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <div><b>Menu prices</b><p>the same as noodles.com. No markup.</p></div>
         <div><b>By 2 p.m.</b><p>the day before. 2 days ahead for 40+ meals.</p></div>
         <div><b>Delivery</b><p>$100 minimum, fee 10% ($25 min). Pickup is free.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fed" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2 class="block">Already fed.</h2><span class="hand" style="font-size:30px;color:var(--marker-text)">14 team meals and counting</span></div>
+      <div class="roster">
+        <p class="label">Teams our Connecticut kitchens have fed this season</p>
+        <ul>
+          <li><span class="tm">UConn Volleyball</span><span class="ct">&times;3</span></li>
+          <li><span class="tm">Butler Women&rsquo;s Soccer</span><span class="ct">&times;2</span></li>
+          <li><span class="tm">Endicott Women&rsquo;s Soccer</span><span class="ct">&times;2</span></li>
+          <li><span class="tm">Holy Cross Women&rsquo;s Volleyball</span><span class="ct"></span></li>
+          <li><span class="tm">Liberty Field Hockey</span><span class="ct"></span></li>
+          <li><span class="tm">Rhode Island Women&rsquo;s Volleyball</span><span class="ct"></span></li>
+          <li><span class="tm">Siena Men&rsquo;s Soccer</span><span class="ct"></span></li>
+          <li><span class="tm">UAlbany Men&rsquo;s Soccer</span><span class="ct"></span></li>
+          <li><span class="tm">UAlbany Women&rsquo;s Soccer</span><span class="ct"></span></li>
+          <li><span class="tm">UNLV Women&rsquo;s Basketball</span><span class="ct"></span></li>
+        </ul>
       </div>
     </div>
   </section>
