@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SquadFed | Team meals with every player's name on the bag</title>
+<meta name="description" content="Team meals in Connecticut, in partnership with Noodles &amp; Company. One order sheet per team, every player picks a meal, every bag gets a name. 15% off your first order.">
+<meta property="og:title" content="SquadFed | Feed the whole roster">
+<meta property="og:description" content="One order sheet per team. Every bag gets a name. In partnership with Noodles &amp; Company in Connecticut.">
+<meta property="og:image" content="img/squadfed-logo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EFE9DC;--ink:#1B2540;--marker:#E2611A;--marker-text:#B8470A;--pen:#2346A0;--board:#7A5232;--rule:#B9C3D3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;font-size:17px;line-height:1.6}
+a{color:var(--ink)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.block{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+.hand{font-family:Caveat,cursive}
+.label{margin:0;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.dash{border:0;border-top:2px dashed var(--ink);margin:0}
+.btn{display:inline-block;font-weight:700;font-size:17px;text-decoration:none;padding:16px 22px;min-height:48px;letter-spacing:.04em;text-transform:uppercase}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#2A3760}
+.btn-line{border:2px solid var(--ink);padding:14px 20px}
+.btn-line:hover{background:#E3DCCB}
+/* top bar */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand span{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:30px;letter-spacing:.04em}
+.bar .mid{font-size:14px;letter-spacing:.08em}
+.bar nav{display:flex;flex-wrap:wrap;gap:22px;font-size:16px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+.bar nav a.go{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;padding-top:52px;padding-bottom:110px}
+.hero-text{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px;padding-top:16px}
+.hero h1{margin:0;font-size:clamp(68px,10vw,118px)}
+.hero p.lead{margin:0;font-size:19px;max-width:520px}
+.note{margin:0;font-size:34px;color:var(--marker-text);transform:rotate(-3deg);transform-origin:left}
+.partner{display:flex;align-items:center;gap:14px;margin-top:6px}
+.partner span{font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.partner img{width:170px;height:auto;mix-blend-mode:multiply}
+.ctas{display:flex;flex-wrap:wrap;gap:16px}
+.clip{flex:0 1 470px;min-width:0;position:relative;padding-top:26px;margin:0 auto}
+.clip .metal{position:absolute;top:0;left:50%;margin-left:-60px;width:120px;height:46px;background:#9AA3AF;border-radius:8px 8px 4px 4px;z-index:2}
+.board{background:var(--board);border-radius:18px;padding:34px 22px 22px;transform:rotate(2deg)}
+.sheet{background:#fff;padding:26px 24px 30px}
+.sheet .t{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em}
+.sheet .team{margin:0 0 14px;font-size:13px}
+.sheet .team span{font-size:24px;color:var(--pen)}
+.r{display:grid;grid-template-columns:40px 1fr 1.6fr;border-top:1px solid var(--rule);padding:4px 0;font-family:Caveat,cursive;font-size:25px;color:var(--pen);align-items:center}
+.r.h{border-top:2px solid var(--ink);font-family:'Courier Prime',monospace;font-size:12px;font-weight:700;color:var(--ink);padding:6px 0}
+.r.last{border-bottom:1px solid var(--rule)}
+.r s{color:#8A94A6}
+.r span{min-width:0;overflow-wrap:break-word;line-height:1.15}
+.stamp{position:absolute;right:-18px;bottom:-78px;width:150px;height:150px;border:4px solid var(--marker);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);color:var(--marker-text);background:rgba(239,233,220,.9)}
+.stamp b{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:44px;line-height:.9}
+.stamp small{font-size:13px;font-weight:700}
+/* sections */
+section{padding:64px 0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:34px}
+.head h2{margin:0;font-size:clamp(46px,6vw,72px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:36px}
+.card{background:#fff;padding:28px 24px;position:relative;display:flex;flex-direction:column;gap:8px}
+.card:nth-child(1){transform:rotate(-1.5deg)}.card:nth-child(2){transform:rotate(1deg)}.card:nth-child(3){transform:rotate(-.8deg)}
+.card .tape{position:absolute;top:-12px;left:42%;width:80px;height:24px;background:rgba(226,97,26,.35)}
+.card .n{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:56px;line-height:1;color:var(--marker-text)}
+.card h3{margin:0;font-size:18px}
+.card p{margin:0;font-size:16px}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:2px solid var(--ink);background:#F7F3EA}
+.fine div{padding:22px 24px;border-right:2px dashed var(--ink)}
+.fine div:last-child{border-right:0}
+.fine b{display:block;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:38px;line-height:1;text-transform:uppercase;margin-bottom:6px}
+.fine p{margin:0;font-size:15px}
+.page2{background:var(--ink);color:var(--paper)}
+.page2 a{color:var(--paper)}
+.page2 .grid{display:flex;flex-wrap:wrap;gap:44px;align-items:center}
+.page2 .txt{flex:1 1 480px;min-width:0}
+.page2 h2{margin:0 0 16px;font-size:clamp(46px,6vw,72px)}
+.page2 p{margin:0 0 14px;font-size:18px;max-width:620px}
+.page2 ul{margin:0;padding-left:22px}
+.page2 .btn-ink{background:var(--paper);color:var(--ink)}
+.page2 .btn-ink:hover{background:#fff}
+.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:2px solid var(--ink)}
+.store{padding:20px 4px;border-bottom:1px solid var(--rule)}
+.store h3{margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:30px;text-transform:uppercase;line-height:1}
+.store p{margin:4px 0 0;font-size:15px}
+.with{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:36px;padding:22px 26px;background:#fff}
+.with img{width:220px;height:auto}
+.with p{margin:0;flex:1 1 320px}
+details{border-bottom:2px dashed var(--ink);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details p{margin:10px 0 0}
+.end{text-align:center;padding:80px 0}
+.end h2{margin:0 0 14px;font-size:clamp(52px,8vw,96px)}
+.end p{margin:0 auto 26px;max-width:560px}
+.end .small{margin-top:18px;font-size:14px}
+footer{border-top:2px dashed var(--ink);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;padding-bottom:26px}
+@media (max-width:700px){.bar .mid{display:none}.bar nav a:not(.go){display:none}.hero{padding-top:24px;gap:40px}.note{font-size:27px}.btn{font-size:15px;padding:14px 16px}.board{transform:rotate(1deg)}.stamp{width:120px;height:120px;right:0;bottom:-60px}.stamp b{font-size:34px}section{padding:48px 0}.fine div{border-right:0;border-bottom:2px dashed var(--ink)}.fine div:last-child{border-bottom:0}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="SquadFed home">
+      <svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#1B2540"/><path d="M30 52 L42 34 L60 44 L78 34 L90 52 Z" fill="#C9D3E6"/><path d="M30 52 L90 52 L84 96 Q83 100 79 100 L41 100 Q37 100 36 96 Z" fill="#fff"/><line x1="60" y1="52" x2="60" y2="62" stroke="#1B2540" stroke-width="2"/><rect x="47" y="61" width="26" height="26" rx="5" fill="#E2611A"/></svg>
+      <span>SQUADFED</span>
+    </a>
+    <span class="mid">TEAM MEALS · CONNECTICUT · EST. 2026</span>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#organizers">Organizers</a>
+      <a href="#stores">Stores</a>
+      <a class="go" href="mailto:squadfed@margichq.com?subject=Order%20sheet%20for%20my%20team">Get your sheet →</a>
+    </nav>
+  </div>
+  <hr class="dash">
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <p class="label">Page 1 of your tournament packet</p>
+      <h1 class="block">Feed the whole roster.</h1>
+      <p class="lead">One sheet goes to the coach. Every player writes down what they want. We cook it at Noodles &amp; Company and put their name on the bag.</p>
+      <p class="note hand">no more "whose is this?" →</p>
+      <div class="ctas">
+        <a class="btn btn-ink" href="mailto:squadfed@margichq.com?subject=Order%20sheet%20for%20my%20team">Email for your team's sheet</a>
+      </div>
+      <div class="partner">
+        <span>In partnership with</span>
+        <img src="img/noodles-logo.png" alt="Noodles &amp; Company">
+      </div>
+    </div>
+
+    <div class="clip" aria-hidden="true">
+      <div class="metal"></div>
+      <div class="board">
+        <div class="sheet">
+          <p class="t">SQUADFED ORDER SHEET</p>
+          <p class="team">TEAM: <span class="hand">Hartford Hawks U14</span></p>
+          <div class="r h"><span>#</span><span>PLAYER</span><span>MEAL</span></div>
+          <div class="r"><span>7</span><span>Maya</span><span>Mac &amp; Cheese</span></div>
+          <div class="r"><span>12</span><span>Leo</span><span><s>Penne Rosa</s> Pan Noodles</span></div>
+          <div class="r"><span>23</span><span>Ava</span><span>Pesto Cavatappi</span></div>
+          <div class="r"><span>4</span><span>Jordan</span><span>Mac &amp; Cheese +chicken</span></div>
+          <div class="r last"><span>9</span><span>Sam</span><span>Buttered Noodles</span></div>
+        </div>
+      </div>
+      <div class="stamp"><b>15% OFF</b><small>1ST ORDER</small></div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <hr class="dash">
+      <div class="head" style="margin-top:26px"><h2 class="block">How it works</h2><span class="hand" style="font-size:30px;color:var(--marker-text)">3 steps, zero sorting</span></div>
+      <div class="cards">
+        <div class="card"><div class="tape"></div><span class="n">01</span><h3>Ask for your sheet.</h3><p>Email us. One sheet per team, made for your event.</p></div>
+        <div class="card"><div class="tape"></div><span class="n">02</span><h3>Pass it around the bench.</h3><p>Each player picks a meal from the real Noodles &amp; Company menu.</p></div>
+        <div class="card"><div class="tape"></div><span class="n">03</span><h3>Grab the bags. Names on every one.</h3><p>Pickup or delivery from the Noodles closest to your field.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:14px">The fine print (it's short)</p>
+      <div class="fine">
+        <div><b>15% off</b><p>your team's first order.</p></div>
+        <div><b>Menu prices</b><p>the same as noodles.com. No markup.</p></div>
+        <div><b>By 2 p.m.</b><p>the day before. 2 days ahead for 40+ meals.</p></div>
+        <div><b>Delivery</b><p>$100 minimum, fee 10% ($25 min). Pickup is free.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="organizers" class="page2">
+    <div class="wrap grid">
+      <div class="txt">
+        <p class="label" style="margin-bottom:12px">Page 2 · for tournament directors</p>
+        <h2 class="block">Running the event?</h2>
+        <p>Put SquadFed in your team packet or partner email. It costs you nothing, your teams eat better between games, and every order comes to us, not you.</p>
+        <ul>
+          <li>Ready-to-share blurb and logos</li>
+          <li>Each team orders on its own sheet</li>
+          <li>Pickup or delivery near your venue</li>
+        </ul>
+      </div>
+      <a class="btn btn-ink" href="mailto:squadfed@margichq.com?subject=SquadFed%20for%20our%20tournament">Partner with us</a>
+    </div>
+  </section>
+
+  <section id="stores">
+    <div class="wrap">
+      <div class="head"><h2 class="block">Four kitchens. One near your field.</h2></div>
+      <div class="stores">
+        <div class="store"><h3>West Hartford</h3><p>333 N Main St, West Hartford, CT 06117</p></div>
+        <div class="store"><h3>Middletown</h3><p>808 Washington St, Middletown, CT 06457</p></div>
+        <div class="store"><h3>Manchester</h3><p>1442 Pleasant Valley Rd, Manchester, CT 06042</p></div>
+        <div class="store"><h3>Southington</h3><p>832 Queen St, Southington, CT 06489</p></div>
+      </div>
+      <div class="with">
+        <img src="img/noodles-logo.png" alt="Noodles &amp; Company">
+        <p>SquadFed works in partnership with Noodles &amp; Company in Connecticut. Every meal is cooked fresh in these four restaurants.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap" style="max-width:860px">
+      <div class="head"><h2 class="block">Questions</h2></div>
+      <details><summary>How much does it cost?</summary><p>The same prices as the Noodles &amp; Company menu, with 15% off your team's first order. We confirm the total with you before anything is charged.</p></details>
+      <details><summary>Can every player order something different?</summary><p>Yes. That's the point. Each player picks their own meal on the team's sheet, and we label each one with their name.</p></details>
+      <details><summary>How far ahead do we need to order?</summary><p>By 2 p.m. the day before. For 40 or more meals, or several teams at once, 2 days ahead.</p></details>
+      <details><summary>Do you deliver?</summary><p>Yes. Delivery has a $100 minimum and a fee of 10% of the order ($25 minimum). Pickup is free.</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2 class="block">Game day's coming.</h2>
+      <p>Email us your team name and event, and we'll send your order sheet.</p>
+      <a class="btn btn-ink" href="mailto:squadfed@margichq.com?subject=Order%20sheet%20for%20my%20team">squadfed@margichq.com</a>
+      <p class="small">Need to reach us fast? 860-964-8915</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SquadFed by Margic · In partnership with Noodles &amp; Company in Connecticut</span>
+    <span>© 2026 Margic. All rights reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
