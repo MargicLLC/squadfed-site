@@ -30,6 +30,13 @@ img{max-width:100%;display:block}
 .btn-ink:hover{background:#2A3760}
 .btn-line{border:2px solid var(--ink);padding:14px 20px}
 .btn-line:hover{background:#E3DCCB}
+button.btn{font-family:inherit;background:transparent;color:var(--ink);cursor:pointer;line-height:inherit}
+.btn.copied{background:var(--ink);color:var(--paper)}
+.addr{margin:-6px 0 0;font-size:15px;letter-spacing:.02em;user-select:all}
+.page2 .btn-line{border-color:var(--paper);color:var(--paper)}
+.page2 .btn-line:hover{background:rgba(255,255,255,.12)}
+.page2 .btn.copied{background:var(--paper);color:var(--ink)}
+.end-ctas{justify-content:center}
 /* top bar */
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:20px 0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
@@ -136,7 +143,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       <p class="note hand">no more "whose is this?" →</p>
       <div class="ctas">
         <a class="btn btn-ink" href="mailto:squadfed@margichq.com?subject=Order%20sheet%20for%20my%20team">Email for your team's sheet</a>
+        <button type="button" class="btn btn-line copy" data-copy="squadfed@margichq.com">Copy email</button>
       </div>
+      <p class="addr">squadfed@margichq.com</p>
       <div class="partner">
         <span>In partnership with</span>
         <img src="img/noodles-logo.png" alt="Noodles &amp; Company">
@@ -197,7 +206,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
           <li>Pickup or delivery near your venue</li>
         </ul>
       </div>
-      <a class="btn btn-ink" href="mailto:squadfed@margichq.com?subject=SquadFed%20for%20our%20tournament">Partner with us</a>
+      <div class="ctas">
+        <a class="btn btn-ink" href="mailto:squadfed@margichq.com?subject=SquadFed%20for%20our%20tournament">Partner with us</a>
+        <button type="button" class="btn btn-line copy" data-copy="squadfed@margichq.com">Copy email</button>
+      </div>
     </div>
   </section>
 
@@ -231,7 +243,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     <div class="wrap">
       <h2 class="block">Game day's coming.</h2>
       <p>Email us your team name and event, and we'll send your order sheet.</p>
-      <a class="btn btn-ink" href="mailto:squadfed@margichq.com?subject=Order%20sheet%20for%20my%20team">squadfed@margichq.com</a>
+      <div class="ctas end-ctas">
+        <a class="btn btn-ink" href="mailto:squadfed@margichq.com?subject=Order%20sheet%20for%20my%20team">squadfed@margichq.com</a>
+        <button type="button" class="btn btn-line copy" data-copy="squadfed@margichq.com">Copy email</button>
+      </div>
       <p class="small">Need to reach us fast? 860-964-8915</p>
     </div>
   </section>
@@ -244,5 +259,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy');
+    function done(ok){b.textContent=ok?'Copied ✓':t;b.classList.toggle('copied',ok);if(ok)setTimeout(function(){b.textContent=label;b.classList.remove('copied')},2500)}
+    function fallback(){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(x);done(ok)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true)},fallback)}else{fallback()}
+  });
+});
+</script>
 </body>
 </html>
